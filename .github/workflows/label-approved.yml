@@ -13,6 +13,13 @@ jobs:
     if: github.event.review.state == 'approved'
     runs-on: ubuntu-latest
     steps:
+      - name: Ensure approved label exists
+        run: |
+          if ! gh label list --repo "$GITHUB_REPOSITORY" --limit 1000 --json name --jq '.[].name' | grep -Fxiq -- approved; then
+            gh label create approved --color 0E8A16 --description "Approved pull request" --repo "$GITHUB_REPOSITORY"
+          fi
+        env:
+          GH_TOKEN: ${{ github.token }}
       - name: Add approved label
         env:
           GH_TOKEN: ${{ github.token }}
