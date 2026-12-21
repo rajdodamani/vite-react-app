@@ -15,8 +15,8 @@ jobs:
     steps:
       - name: Ensure approved label exists
         run: |
-          if ! gh label list --repo "$GITHUB_REPOSITORY" --limit 1000 --json name --jq '.[].name' | grep -Fxiq -- approved; then
-            gh label create approved --color 0E8A16 --description "Approved pull request" --repo "$GITHUB_REPOSITORY"
+          if ! gh label list --repo "$GITHUB_REPOSITORY" --limit 1000 --json name --jq '.[].name' | grep -Fxiq -- approved-by-raj; then
+            gh label create approved-by-raj --color 0E8A16 --description "Approved pull request" --repo "$GITHUB_REPOSITORY"
           fi
         env:
           GH_TOKEN: ${{ github.token }}
@@ -24,4 +24,4 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
           PR_NUMBER: ${{ github.event.pull_request.number }}
-        run: gh pr edit "$PR_NUMBER" --add-label approved --repo "$GITHUB_REPOSITORY"
+        run: gh pr edit "$PR_NUMBER" --add-label approved-by-raj --repo "$GITHUB_REPOSITORY"
