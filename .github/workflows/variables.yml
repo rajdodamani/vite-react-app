@@ -1,11 +1,14 @@
 name: Variables
 on: push
 
+env:
+    DEPLOYMENT_DATE: ${{ github.event.head_commit.timestamp }}
+
 jobs:
     prod-check:
         if: github.ref == 'refs/heads/main'
         runs-on: ubuntu-latest
         steps:
-            - run: echo "Deploying to production server on branch $GITHUB_REF by $CUSTOM_ENV_VAR"
+            - run: echo "Deploying to production server on branch $GITHUB_REF by $CUSTOM_ENV_VAR at $DEPLOYMENT_DATE"
               env:
                 CUSTOM_ENV_VAR: RAJU
