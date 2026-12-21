@@ -13,11 +13,13 @@ jobs:
               env:
                 CUSTOM_ENV_VAR: RAJU
     if-Windows-else:
-        runs-on: macos-latest
+        runs-on: ubuntu-latest
         steps:
             - name: condition 1
               if: runner.os == 'Windows'
               run: echo "The operating system on the runner is $env:RUNNER_OS"
             - name: condition 2
               if: runner.os != 'Windows'
-              run: echo "The operating system on the runner is not Windows, it is $RUNNER_OS"
+              run: |
+                echo "The operating system on the runner is not Windows, it is $RUNNER_OS"
+                echo "I am printing github env $GITHUB_ENV ----- ${GITHUB_ENV}"
