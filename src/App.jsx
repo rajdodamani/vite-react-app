@@ -21,6 +21,7 @@ function App() {
             Edit <code>src/App.jsx</code> and save to test <code>HMR</code>
           </p>
           <p>Learning GitHub Actions - Adding approved label to pull requests</p>
+          <p>Hello, World!</p>
         </div>
         <button
           type="button"
